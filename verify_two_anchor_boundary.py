@@ -7,7 +7,7 @@ from random import Random
 def build(edges, leaves, u=0, v=1):
     m = len(leaves)
     M = m-1+sum(leaves)
-    assert leaves[u] >= 18*m and leaves[v] >= 18*m
+    assert leaves[u] >= 17*m and leaves[v] >= 17*m
     adj = [[] for _ in leaves]
     for i,j in edges:
         adj[i].append(j)
@@ -32,7 +32,7 @@ def build(edges, leaves, u=0, v=1):
         z = next(iter(S-roots))
     c = {u:0,v:0}
     for i in order[2:]:
-        c[i] = 4*m-7 if i==z else 4*(len(c)-2)+2
+        c[i] = 2*m-3 if i==z else 4*(len(c)-2)+2
     W = max(c.values())
     F = {i:M-c[i] if B[i] else c[i] for i in order}
     assert sum(F[i] for i in S)%2==0
@@ -123,7 +123,7 @@ def check():
         for parents in product(*(range(i) for i in range(2,m))):
             edges = [(0,1)]+[(i,p) for i,p in enumerate(parents,2)]
             minimum = [sum(i in e for e in edges)-1 for i in range(m)]
-            minimum[:2] = [18*m]*2
+            minimum[:2] = [17*m]*2
             patterns = product(range(2),repeat=m) if m<=6 else [[rng.randrange(2) for _ in range(m)] for _ in range(8)]
             for bits in patterns:
                 x = [a+b for a,b in zip(minimum,bits)]
@@ -135,8 +135,8 @@ def check():
         m = rng.randrange(8,70)
         edges = [(rng.randrange(i),i) for i in range(1,m)]
         x = [sum(i in e for e in edges)-1+rng.randrange(50) for i in range(m)]
-        x[0]+=18*m
-        x[1]+=18*m
+        x[0]+=17*m
+        x[1]+=17*m
         if not any((x[i]+sum(i in e for e in edges))%2==0 for i in range(2,m)):
             x[2]+=1
         counts[build(edges,x)]+=1

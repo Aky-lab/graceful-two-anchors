@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $uv$ be an edge of an arbitrary tree $H$ of order $m$. Attach at least $18m$ leaves at each of $u,v$ and at least $\degH(i)-1$ at every other vertex $i$. We characterize when a graceful labeling can put the extreme labels on $uv$. The only obstruction is that the resulting tree has even order and its only even-degree vertices are $u,v$. Two eligible edges therefore guarantee gracefulness. The construction replaces the four connected anchors of Gemini 4 Neon by two adjacent anchors, using a distinct midpoint for each ordinary vertex with an odd surplus. When the distribution can be chosen, at most $7m-22$ new leaves suffice for $m\ge4$, with either orientation of the prescribed edge.
+Let $uv$ be an edge of an arbitrary tree $H$ of order $m$. Attach at least $17m$ leaves at each of $u,v$ and at least $\degH(i)-1$ at every other vertex $i$. We characterize when a graceful labeling can put the extreme labels on $uv$. The only obstruction is that the resulting tree has even order and its only even-degree vertices are $u,v$. Two eligible edges therefore guarantee gracefulness. The construction replaces the four connected anchors of Gemini 4 Neon by two adjacent anchors, using a distinct midpoint for each ordinary vertex with an odd surplus. When the distribution can be chosen, at most $7m-22$ new leaves suffice for $m\ge4$, with either orientation of the prescribed edge.
 \end{abstract}
 
 \section{The prescribed edge}
@@ -29,7 +29,7 @@ All added vertices have degree one. We call $u,v$ the anchors and fix the orient
 \begin{theorem}\label{main}
 Suppose $uv\in E(H)$ and
 \[
- x_u,x_v\ge18m,\qquad x_i\ge\degH(i)-1\quad(i\ne u,v).
+ x_u,x_v\ge17m,\qquad x_i\ge\degH(i)-1\quad(i\ne u,v).
 \]
 There is a graceful labeling $F$ of $T$ with $F(u)=0$ and $F(v)=M$ if and only if
 \[
@@ -37,7 +37,7 @@ There is a graceful labeling $F$ of $T$ with $F(u)=0$ and $F(v)=M$ if and only i
 \]
 \end{theorem}
 \begin{corollary}\label{two}
-If every vertex meets the local bound $\degH(i)-1$ and two distinct edges have both endpoints receiving at least $18m$ leaves each, then $T$ is graceful.
+If every vertex meets the local bound $\degH(i)-1$ and two distinct edges have both endpoints receiving at least $17m$ leaves each, then $T$ is graceful.
 \end{corollary}
 \begin{proof}
 At most one of the two edges can have endpoint set $S$.
@@ -60,7 +60,7 @@ Let $A,B$ be the bipartition of $H$, with $u\in A$ and $v\in B$. Delete $uv$ and
 \[
  F(i)=c_i\ (i\in A),\qquad F(i)=M-c_i\ (i\in B).
 \]
-If $M$ and $|S\cap B|$ are both odd, choose $z\in S\setminus\{u,v\}$. This is possible because $|S|\equiv M+1\pmod2$ by the handshaking lemma, so both sides contain a member of $S$ and the exceptional case was excluded. Otherwise there is no $z$. Number nonroots $j=0,\ldots,m-3$ in discovery order. Assign $4j+2$ to each, except that $z$, when present, receives $4m-7$. Thus \eqref{par} holds, since the single change reverses the parity of the sum precisely when needed.
+If $M$ and $|S\cap B|$ are both odd, choose $z\in S\setminus\{u,v\}$. This is possible because $|S|\equiv M+1\pmod2$ by the handshaking lemma, so both sides contain a member of $S$ and the exceptional case was excluded. Otherwise there is no $z$. Number nonroots $j=0,\ldots,m-3$ in discovery order. Assign $4j+2$ to each, except that $z$, when present, receives $2m-3$. The choice $2m-3$ is just above the largest possible ordinary midpoint $2m-5$. It keeps the final correction within a reserve of $m$ leaves per root. Thus \eqref{par} holds, since the single change reverses the parity of the sum precisely when needed.
 
 Put $t_i=c_i+c_{p(i)}$, $L=1+\max_i t_i$ over nonroots, and $W=\max_i c_i$, taking empty maxima as zero. Then $W<4m$ and $L\le8m$. We have $M\ge36m+1$. Call nonroots other than $z$ ordinary. The core labels are distinct and the core lengths are $M$ and $M-t_i$.
 Indeed, sums on edges avoiding $z$ strictly increase in child order because the ordinary parents occur in nondecreasing order. Sums for two ordinary nonroots are multiples of four. Those involving $z$ are odd and distinct, since its neighbors have distinct coordinates and at most one is a root. They exceed $c_z$ unless the parent of $z$ is a root. Consequently the $t_i$ are distinct and their only coincidences with positive coordinates are $t_i=c_i$ for children of roots.
@@ -71,7 +71,7 @@ At each depth $d=1,\ldots,L-1$ both ranks and both lengths $d,M-d$ can be used e
 \begin{proof}
 For $i\in A$ with parent $p$, attach a leaf labeled $M-t_i$ at $p$. Its length is $c_i$. If $p$ is a root, this completes depth $c_i$. Otherwise attach two more leaves at $u$ labeled $M-c_i$ and $t_i$. Together with the core label $c_i$ and the core length $M-t_i$, these assignments complete both depths. For $i\in B$ reflect every leaf label by $x\mapsto M-x$ and exchange the roles of the roots. All lengths are preserved. The coincidence calculation ensures disjointness. Each nonroot has paid once per child.
 
-For an ordinary nonroot $i$, the depth $y=c_i/2=2j+1$ is still unused. These depths are distinct and odd, and smaller than $4m-7$. Every previously used depth is even or at least $4m-7$. If the remaining count at $i$ is odd, use the following two leaves, whose lengths in order are $y,M-y$.
+For an ordinary nonroot $i$, the depth $y=c_i/2=2j+1$ is still unused. These depths are distinct and odd, and smaller than $2m-3$. Every previously used depth is even or at least $2m-3$. If the remaining count at $i$ is odd, use the following two leaves, whose lengths in order are $y,M-y$.
 \[
 \begin{array}{c|cc}
  &\text{label at }i&\text{label at the indicated root}\\ \hline
@@ -100,13 +100,13 @@ The available interval has size at least $2(D+J)$ because these leaves are still
 The lower and upper blocks are disjoint and $j+r_j$ increases strictly. The labels used are exactly the reflections of the lengths used within these blocks. The remaining $2J$ labels therefore give precisely the missing lengths at $v$. For side $B$, reflect the two labels in each pair. The lengths stay the same and the remaining labels give the missing lengths at $u$.
 \end{proof}
 
-Process side $A$ and then $B$, skipping empty sides. Each root pays for at most one opposite block. Since $L+2W\le16m$, at least $2m$ leaves remain at each root. Write $q_i$ for the remaining counts. At any common interval stage,
+Process side $A$ and then $B$, skipping empty sides. Each root pays for at most one opposite block. Since $L+2W\le16m$, at least $m$ leaves remain at each root. Write $q_i$ for the remaining counts. At any common interval stage,
 \begin{equation}\label{res}
  \sum_i q_i F(i)\equiv0\pmod2 .
 \end{equation}
 Indeed, the used ranks and lengths have equal sums, including rank zero. Reducing modulo two cancels each used leaf label and gives $\sum_i(\degH(i)+x_i-q_i-1)F(i)\equiv0$. Subtract this from \eqref{par}.
 
-If $z$ remains, put $w=c_z$ and $a=(M+w)/2$, $b=(M-w)/2$. Both ranks lie in the common interval since $M-2P\ge4m>w$, and $w,M$ are odd. If $z\in A$, \eqref{res} makes $q_v$ odd and $q_u$ even, since $q_u+q_v+1$ is even. Give $a$ to a leaf at $z$ and $b$ to a leaf at $v$, producing lengths $b,a$. If $z\in B$, $q_v$ is even and $q_u$ odd. Give $b$ to a leaf at $z$ and $a$ to a leaf at $u$, producing lengths $b,a$. Both root counts are now even.
+If $z$ remains, put $w=c_z$ and $a=(M+w)/2$, $b=(M-w)/2$. Both ranks lie in the common interval since $M-2P\ge2m>w$, and $w,M$ are odd. If $z\in A$, \eqref{res} makes $q_v$ odd and $q_u$ even, since $q_u+q_v+1$ is even. Give $a$ to a leaf at $z$ and $b$ to a leaf at $v$, producing lengths $b,a$. If $z\in B$, $q_v$ is even and $q_u$ odd. Give $b$ to a leaf at $z$ and $a$ to a leaf at $u$, producing lengths $b,a$. Both root counts are now even.
 
 Without $z$, if $M$ is odd then \eqref{res} and the even interval size make both root counts even. If $M$ is even, give the center to the unique root with odd count. All remaining ranks and lengths occur in identical reflected pairs. Either root can take any whole pair, so the remaining quotas are met exactly. This proves Theorem~\ref{main}. \hfill$\square$
 
@@ -140,7 +140,7 @@ For instance, on the path $u,v,i,j$ the coordinates are $0,0,1,3$, so $T_0=4$ an
 Corollary~\ref{small} improves the $361m-2$ leaf count in \cite[Corollary 2]{neon} while prescribing the extreme edge. The distinction between leaves and general supertrees matters. Writing $e=m-1$, Sethuraman, Ragukumar and Slater \cite{srs} give graceful supertrees with fewer than $4e$ edges. Okechukwu \cite[Theorem 1.1]{oke} gives at most $2e-\operatorname{diam}(H)$ edges, allowing an auxiliary vertex to be attached to another auxiliary vertex. We make no improvement claim for unrestricted supertrees or claim of optimality for either constant here.
 
 \section{Verification and scope}
-The supplementary programs reconstruct the full label and length lists and check the counts at each vertex. The general construction passed $14{,}422$ cases, including $3{,}447$ parity switches. The program skipped $202$ excluded placements. For the exact minima we enumerated increasing parent arrays rooted at the edge $01$ through order eight, taking $M=2T_0+1,\ldots,2T_0+4$ and every split above the two budgets. There were $327{,}813$ successful constructions and $97{,}445$ excluded placements. These counts include repeated isomorphism types. Exclusions follow from parity, not a search over all labelings.
+The supplementary programs reconstruct the full label and length lists and check the counts at each vertex. The general construction passed $14{,}425$ cases, including $3{,}523$ parity switches. The program skipped $199$ excluded placements. For the exact minima we enumerated increasing parent arrays rooted at the edge $01$ through order eight, taking $M=2T_0+1,\ldots,2T_0+4$ and every split above the two budgets. There were $327{,}813$ successful constructions and $97{,}445$ excluded placements. These counts include repeated isomorphism types. Exclusions follow from parity, not a search over all labelings.
 
 The Lean 4 supplement proves an incidence-list form of the parity obstruction, local length and budget identities, the numerical host estimate given the coordinate bound, and allocation of an arbitrary list of reflected pairs. It also checks both worked examples. The graph construction and the full existence theorems are proved here in prose. Neither the general Graceful Tree Conjecture nor the best two-anchor threshold is settled.
 
@@ -154,4 +154,4 @@ Akram Younso directed the project and serves as contact. AI research agents deve
 \bibitem{superdock} M.~C.~Superdock, \emph{The graceful tree conjecture: a class of graceful diameter-6 trees}, 2014. \href{https://arxiv.org/abs/1403.1564}{arXiv:1403.1564}.
 \bibitem{poly} A.~Younso (project director), \emph{Polynomial thresholds for graceful leaf extensions of arbitrary trees}, 2026. \href{https://hexagonmath.org/2611.01141}{Hexagon 2611.01141}.
 \end{thebibliography}
-\end{document}
+\smallskip\noindent{\small Manuscript and TeX source licensed under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}\end{document}

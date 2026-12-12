@@ -48,7 +48,7 @@ theorem ordered (i j p q : Nat) (h : i < j) (hp : p ≤ q) :
     4*i+2+p < 4*j+2+q ∧ 2*i+1+p < 2*j+1+q := by omega
 
 theorem privateDepth (m i j k : Nat) (hi : i+3 ≤ m) :
-    2*i+1 < 4*m-7 ∧ 2*i+1 ≠ 4*j+2 ∧
+    2*i+1 < 2*m-3 ∧ 2*i+1 ≠ 4*j+2 ∧
     2*i+1 ≠ (4*j+2)+(4*k+2) ∧ 2*(2*i+1) = 4*i+2 := by omega
 
 theorem boundary (M c p : Nat) (h : 2*(c+p) < M) :
@@ -70,8 +70,8 @@ theorem staircase (P M j r : Nat) (h : 2*(P+j+r) < M) :
   omega
 
 theorem reserve (m L W x g a : Nat) (hl : L ≤ 8*m) (hw : W < 4*m)
-    (hx : 18*m ≤ x) (hg : g < L) (ha : a ≤ L-1-g+2*((g+1)/2)) :
-    a ≤ L ∧ 2*m + a + 2*W ≤ x := by omega
+    (hx : 17*m ≤ x) (hg : g < L) (ha : a ≤ L-1-g+2*((g+1)/2)) :
+    a ≤ L ∧ m + a + 2*W ≤ x := by omega
 
 theorem switch (M P w : Nat) (hm : M%2=1) (hw : w%2=1) (h : 2*P+w < M) :
     let a := (M+w)/2
