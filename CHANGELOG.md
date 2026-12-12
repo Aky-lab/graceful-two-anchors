@@ -1,0 +1,8 @@
+# Changelog
+
+## 2026-12-12 — Initial private draft
+
+**Significance: substantial for prescribed distributions.** Two adjacent anchors suffice with one exact obstruction to the prescribed extremes. The zero-surplus case gives a 7m−22 leaf-only extension for m ≥ 4. The arbitrary-distribution polynomial theorem is unchanged.
+
+- Included proofs, two explicit examples and the comparison with general supertrees.
+- Included both constructive verifiers and partial Lean 4.36.0 proofs. No full formalization or independent peer review is claimed.
